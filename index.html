@@ -826,6 +826,18 @@ utterance.pitch = 0.80;
 
 let conversationHistory = [];
 
+try {
+  conversationHistory = JSON.parse(
+    localStorage.getItem('jarvisMemory') || '[]'
+  );
+
+  if (!Array.isArray(conversationHistory)) {
+    conversationHistory = [];
+  }
+} catch (error) {
+  conversationHistory = [];
+}
+
 async function sendMessage(message) {
   const text = message.trim();
   if (!text || busy) return;
